@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Toaster } from '@/components/ui/sonner';
 import { Providers } from "@/components/providers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
         <Providers>{children}</Providers>
+        <Toaster richColors position="top-right" />
       </body>
     </html>
   );

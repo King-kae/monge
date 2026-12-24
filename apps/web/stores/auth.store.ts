@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { create } from 'zustand';
+import { useSyncExternalStore } from 'react';
 import { persist } from 'zustand/middleware';
 import type { AuthResponse, User } from '@/types';
 
@@ -22,11 +23,16 @@ export const useAuthStore = create<AuthState>()(
   ),
 );
 
+const subscribeToHydration = (onChange: () => void) =>
+  useAuthStore.persist?.onFinishHydration(onChange) ?? (() => {});
+
 /** True once the saved session has been loaded from localStorage (client only). */
 export function useHydrated() {
-  const [hydrated, setHydrated] = useState(() => useAuthStore.persist.hasHydrated());
-  useEffect(() => {
-    return useAuthStore.persist.onFinishHydration(() => setHydrated(true));
-  }, []);
-  return hydrated;
+  return useSyncExternalStore(
+    subscribeToHydration,
+    // client: ask the store (true straight away if storage is unavailable)
+    () => useAuthStore.persist?.hasHydrated() ?? true,
+    // server: never hydrated, so the first client render matches the server HTML
+    () => false,
+  );
 }

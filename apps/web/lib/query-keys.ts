@@ -4,4 +4,12 @@ export const qk = {
     bySlug: (slug: string) => ['vendors', 'slug', slug] as const,
     mine: ['vendors', 'mine'] as const,
   },
+    categories: {
+    mine: ['categories', 'mine'] as const,
+  },
+  menu: {
+    all: ['menu'] as const,
+    mine: ['menu', 'mine'] as const,
+    public: (slug: string) => ['menu', 'public', slug] as const,
+  },
 };
