@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { vendorsApi } from '@/lib/api/vendors.api';
 import { qk } from '@/lib/query-keys';
 import { useAuthStore } from '@/stores/auth.store';
@@ -33,7 +33,11 @@ export function useUpdateVendor() {
 }
 
 export function useVendors(params?: { search?: string; page?: number }) {
-  return useQuery({ queryKey: qk.vendors.list(params), queryFn: () => vendorsApi.list(params) });
+  return useQuery({
+    queryKey: qk.vendors.list(params),
+    queryFn: () => vendorsApi.list(params),
+    placeholderData: keepPreviousData,
+  });
 }
 
 export function useVendorBySlug(slug: string) {

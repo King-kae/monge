@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Toaster } from '@/components/ui/sonner';
+import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Navbar } from "@/components/Navbar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
-        <Providers>{children}</Providers>
+        <Providers>
+          {" "}
+          <Navbar />
+          {children}
+        </Providers>
         <Toaster richColors position="top-right" />
       </body>
     </html>
