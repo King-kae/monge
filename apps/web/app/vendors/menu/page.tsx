@@ -38,7 +38,7 @@ export default function VendorMenuPage() {
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-10">
       <Link
-        href="/vendor/dashboard"
+        href="/vendors/dashboard"
         className="inline-flex items-center gap-1 text-sm text-muted-foreground"
       >
         <ArrowLeft className="size-4" /> Dashboard

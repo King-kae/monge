@@ -34,7 +34,10 @@ export function Navbar() {
             (user ? (
               <>
                 {user.role === 'vendor' && (
-                  <Link href="/vendor/dashboard" className="font-medium">Dashboard</Link>
+                  <Link href="/vendors/dashboard" className="font-medium">Dashboard</Link>
+                )}
+                {user.role === 'customer' && (
+                  <Link href="/orders" className="font-medium">My orders</Link>
                 )}
                 <Button
                   type="button"

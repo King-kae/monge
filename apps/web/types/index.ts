@@ -55,3 +55,30 @@ export type CreateMenuItemInput = {
 };
 export type UpdateMenuItemInput = Partial<CreateMenuItemInput>;
 export type MenuGroup = { category: Category; items: MenuItem[] };
+
+export type OrderStatus =
+  | 'pending' | 'accepted' | 'preparing' | 'ready' | 'delivered' | 'rejected' | 'cancelled';
+
+export type OrderItem = { menuItem: string; name: string; unitPrice: number; quantity: number };
+
+export type Order = {
+  _id: string;
+  customer: string | { _id: string; name: string; phone?: string };
+  vendor: string | { _id: string; businessName: string; slug: string };
+  items: OrderItem[];
+  subtotal: number;
+  deliveryFee: number;
+  total: number;
+  deliveryAddress?: string;
+  note?: string;
+  status: OrderStatus;
+  payment: { provider?: string; reference?: string; status: 'unpaid' | 'paid' | 'failed'; paidAt?: string };
+  statusHistory: { status: OrderStatus; at: string }[];
+  createdAt: string;
+};
+
+export type CreateOrderInput = {
+  items: { menuItemId: string; quantity: number }[];
+  deliveryAddress: string;
+  note?: string;
+};

@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { useLogout } from '@/hooks/use-auth';
-import { useCreateVendor, useMyVendor } from '@/hooks/use-vendors';
-import { ApiError } from '@/lib/api';
-import { btnCls, cardCls, inputCls } from '@/lib/ui';
-import { useAuthStore, useHydrated } from '@/stores/auth.store';
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useLogout } from "@/hooks/use-auth";
+import { useCreateVendor, useMyVendor } from "@/hooks/use-vendors";
+import { ApiError } from "@/lib/api";
+import { btnCls, cardCls, inputCls } from "@/lib/ui";
+import { useAuthStore, useHydrated } from "@/stores/auth.store";
 
 export default function VendorDashboard() {
   const router = useRouter();
@@ -18,11 +18,12 @@ export default function VendorDashboard() {
   const needsProfile = error instanceof ApiError && error.status === 404;
 
   useEffect(() => {
-    if (hydrated && (!user || user.role !== 'vendor')) router.replace('/login');
+    if (hydrated && (!user || user.role !== "vendor")) router.replace("/login");
   }, [hydrated, user, router]);
 
   if (!hydrated || !user || isLoading) return <p className="p-8">Loading…</p>;
-  if (error && !needsProfile) return <p className="p-8 text-red-600">{error.message}</p>;
+  if (error && !needsProfile)
+    return <p className="p-8 text-red-600">{error.message}</p>;
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-10">
@@ -31,7 +32,7 @@ export default function VendorDashboard() {
         <button
           onClick={() => {
             logout();
-            router.push('/login');
+            router.push("/login");
           }}
           className="text-sm text-neutral-600 underline"
         >
@@ -53,10 +54,22 @@ export default function VendorDashboard() {
             </span>
           </div>
           <div className="flex gap-3 pt-2 text-sm">
-            <Link href="/vendor/menu" className="rounded-lg bg-orange-600 px-4 py-2 font-semibold text-white">
+            <Link
+              href="/vendors/menu"
+              className="rounded-lg bg-orange-600 px-4 py-2 font-semibold text-white"
+            >
               Manage menu
             </Link>
-            <Link href={`/vendors/${vendor.slug}`} className="rounded-lg border px-4 py-2 font-semibold">
+            <Link
+              href="/vendor/orders"
+              className="rounded-lg border px-4 py-2 font-semibold"
+            >
+              Orders
+            </Link>
+            <Link
+              href={`/vendors/${vendor.slug}`}
+              className="rounded-lg border px-4 py-2 font-semibold"
+            >
               View public page
             </Link>
           </div>
@@ -68,7 +81,12 @@ export default function VendorDashboard() {
 
 function CreateBusinessForm() {
   const create = useCreateVendor();
-  const [form, setForm] = useState({ businessName: '', description: '', city: '', state: '' });
+  const [form, setForm] = useState({
+    businessName: "",
+    description: "",
+    city: "",
+    state: "",
+  });
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -82,22 +100,45 @@ function CreateBusinessForm() {
   return (
     <form onSubmit={onSubmit} className={`${cardCls} space-y-4`}>
       <h2 className="text-xl font-semibold">Set up your business</h2>
-      <p className="text-sm text-neutral-600">Tell customers who you are. You can edit this later.</p>
+      <p className="text-sm text-neutral-600">
+        Tell customers who you are. You can edit this later.
+      </p>
       {create.error && (
-        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{create.error.message}</p>
+        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+          {create.error.message}
+        </p>
       )}
-      <input className={inputCls} placeholder="Business name" required minLength={2}
-        value={form.businessName} onChange={(e) => setForm({ ...form, businessName: e.target.value })} />
-      <textarea className={inputCls} rows={3} placeholder="Short description"
-        value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+      <input
+        className={inputCls}
+        placeholder="Business name"
+        required
+        minLength={2}
+        value={form.businessName}
+        onChange={(e) => setForm({ ...form, businessName: e.target.value })}
+      />
+      <textarea
+        className={inputCls}
+        rows={3}
+        placeholder="Short description"
+        value={form.description}
+        onChange={(e) => setForm({ ...form, description: e.target.value })}
+      />
       <div className="grid grid-cols-2 gap-3">
-        <input className={inputCls} placeholder="City"
-          value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
-        <input className={inputCls} placeholder="State"
-          value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} />
+        <input
+          className={inputCls}
+          placeholder="City"
+          value={form.city}
+          onChange={(e) => setForm({ ...form, city: e.target.value })}
+        />
+        <input
+          className={inputCls}
+          placeholder="State"
+          value={form.state}
+          onChange={(e) => setForm({ ...form, state: e.target.value })}
+        />
       </div>
       <button className={btnCls} disabled={create.isPending}>
-        {create.isPending ? 'Creating…' : 'Create business'}
+        {create.isPending ? "Creating…" : "Create business"}
       </button>
     </form>
   );

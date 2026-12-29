@@ -18,7 +18,7 @@ export default function LoginPage() {
       { email, password },
       {
         onSuccess: ({ user }) =>
-          router.push(user.role === 'vendor' ? '/vendor/dashboard' : '/'),
+          router.push(user.role === 'vendor' ? '/vendors/dashboard' : '/'),
       },
     );
   }

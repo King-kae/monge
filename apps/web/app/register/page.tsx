@@ -21,7 +21,7 @@ function onSubmit(e: React.FormEvent) {
     { ...form, role },
     {
       onSuccess: ({ user }) =>
-        router.push(user.role === 'vendor' ? '/vendor/dashboard' : '/'),
+        router.push(user.role === 'vendor' ? '/vendors/dashboard' : '/'),
     },
   );
 }
